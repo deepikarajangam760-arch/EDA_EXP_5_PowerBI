@@ -1,185 +1,91 @@
-# Lab Experiment 5: Time Series Analysis for Sales Data using Power BI
+# Case Study: Healthcare Patient Tracking Analysis using Power BI
 
-### NAME : R DEEPIKA
+### NAME : R DEEPIKA 
 ### REGISTER NUMBER : 212225230046
 
 ## Aim :
 
-To perform time series analysis on sales data using Power BI by analyzing monthly sales trends, month-to-month changes, sales growth, moving averages, and year-over-year performance.
+To analyze a healthcare patient tracking dataset using Power BI, perform data preparation and exploratory analysis, create suitable calculations and visualizations, and develop an interactive dashboard to support patient monitoring and operational decision-making.
+
+## Case Study :
+A healthcare organization maintains patient tracking information such as patient status, admission and discharge dates, approved days, insurance details, authorization information, and extension requirements.
+
+As a data analyst, analyze the given dataset and develop a Power BI dashboard that helps hospital staff understand the current patient situation and identify cases that may require attention.
 
 ## Procedure :
 
-### 1. Import and Prepare the Data
-Import the following datasets into Power BI :
+### 1. Import the Dataset
 
-* Customers
-* Orders
-* Order Items
-* Products
+Import the given Healthcare Patient Tracking Excel dataset into Power BI.
 
-Open:  Home → Transform Data
+### 2. Data Preparation
 
-Using Power Query:
+Open Power Query and perform the necessary data-cleaning operations based on the dataset, such as:
 
-* Remove unnecessary columns
-* Rename relevant columns
-* Change appropriate data types
-* Filter data where required
-* Replace values where required
-* Ensure Order Date is set to Date
+* Removing unnecessary columns
+* Renaming columns
+* Correcting data types
+* Handling missing or incorrect values
+* Filtering unnecessary records
 
-Click:  Close & Apply
+### 3. Understand and Analyze the Data
 
-### 2. Create Relationships
+Explore the available fields and identify important information related to:
 
-Go to Model View and create the required relationships between the tables using:
+* Patient status
+* Admission and discharge
+* Approved days and patient stay
+* Insurance
+* Authorization
+* Extensions
+* Other relevant patient information
 
-* Customer ID
-* Order ID
-* Product ID
+### 4. Create Required Calculations
 
-Ensure that Order Date from the Orders table is available for time-based analysis.
+Create appropriate DAX measures or calculated columns wherever required for the analysis.
 
-### 3. Create a Calendar Table
+### 5. Perform Exploratory Analysis
 
-Go to: Modeling → New Table
-Calendar = CALENDAR(MIN(Orders[order_date]),MAX(Orders[order_date]))
+Use Power BI visuals to analyze the healthcare data and identify important patterns, such as:
 
-Create the required columns:
-Year = YEAR(Calendar[Date])
+* Count of patients by status
+* Patient admissions and discharges
+* Approved days versus actual stay
+* Patients requiring extensions
+* Insurance-wise patient distribution
+* Authorization status
+* Patients requiring attention or follow-up
 
-Month = FORMAT(Calendar[Date], "MMM")
+### 6. Develop an Interactive Dashboard
 
-Month Number = MONTH(Calendar[Date])
+Create an interactive Power BI dashboard using suitable visuals, such as:
 
-Sort Month by Month Number.
+* **Cards** – Total Patients, Admitted Patients, Discharged Patients
+* **Bar Charts** – Patients by status and insurance
+* **Pie/Donut Chart** – Authorization and extension status
+* **Column Chart** – Approved days and patient stay
+* **Table** – Patient details and cases requiring attention
+* **Slicers** – Patient status, insurance, authorization, and date
 
-Create the relationship: Calendar[Date] → Orders[order_date]
+Use slicers and filters to allow users to interact with the dashboard and view specific patient information.
 
-### 4. Create the Required DAX Measures
+### 7. Identify Insights and Recommendations
 
-#### Total Sale
+Analyze the dashboard results and identify important findings, such as:
 
-Total Sales = SUMX('Order Items','Order Items'[quantity] *RELATED(Products[unit_price]) *(1 - 'Order Items'[discount_rate]))
+* Patients with extended stays
+* Patients nearing or exceeding approved days
+* Pending authorization cases
+* Patients requiring follow-up
+* Insurance-wise patient patterns
 
-#### Previous Month Sales
+Provide suitable recommendations to improve patient tracking, authorization management, and hospital operations.
 
-Previous Month Sales = CALCULATE([Total Sales],DATEADD(Calendar[Date],-1,MONTH))
+## Output :
 
-#### Sales Change
-
-Sales Change = [Total Sales] - [Previous Month Sales]
-
-#### Sales Growth
-
-Sales Growth % = DIVIDE([Sales Change],[Previous Month Sales])
-
-Format Sales Growth % as Percentage.
-
-#### 3-Month Moving Average
-
-3 Month Moving Average = AVERAGEX(DATESINPERIOD(Calendar[Date],MAX(Calendar[Date]),-3,MONTH),[Total Sales])
-
-#### Previous Year Sales
-
-Previous Year Sales = CALCULATE([Total Sales],SAMEPERIODLASTYEAR(Calendar[Date]))
-
-#### YoY Sales Growth 
-YoY Sales Growth % = DIVIDE([Total Sales] - [Previous Year Sales],[Previous Year Sales])
-
-
-### 5. Monthly Sales Trend
-
-Create a Line Chart.
-
-* Calendar[Month] → X-axis
-* [Total Sales] → Y-axis
-
-Title:  Monthly Sales Trend
-
-Identify:
-
-  * Highest sales month
-  * Lowest sales month
-
-### 6. Month-to-Month Sales Analysis
-
-Create a visual using:
-
-* Calendar[Month] → X-axis
-* [Sales Change] → Y-axis
-
-Title: Month-to-Month Sales Change
-
-Create another visual using:
-
-* Calendar[Month] → X-axis
-* [Sales Growth %] → Y-axis
-
-Title: Monthly Sales Growth %
-
-Identify periods of sales increase and decrease.
-
-### 7. Moving Average Analysis
-
-Create a Line Chart containing:
-
-* Calendar[Month] → X-axis
-* [Total Sales] → Y-axis
-* [3 Month Moving Average] → Y-axis
-
-Title: Actual Sales vs 3-Month Moving Average
-
-Interpret whether the overall sales trend is increasing, decreasing, or fluctuating.
-
-### 8. Year-over-Year Analysis
-If the dataset contains multiple years, create a suitable visual comparing:
-
-* [Total Sales]
-* [Previous Year Sales]
-
-Use Calendar[Month] or Calendar[Year] as the time dimension.
-
-Also analyze:
-
-[YoY Sales Growth %]
-
-Title: Year-over-Year Sales Comparison
-
-If the dataset contains only one year, this step may be omitted or replaced with another suitable time-period comparison.
-
-### 9. Add Date Slicer
-Add a Slicer using:
-
-* Calendar[Date]
-
-Allow the user to select a specific date range and observe how the time-series analysis changes.
-
-### 10. Create the Time Series Report
-
-Create a single report page containing:
-
-#### Summary
-
-    Total Sales Card
-    
-#### Analysis
-* Monthly Sales Trend
-* Month-to-Month Sales Change
-* Monthly Sales Growth %
-* Actual Sales vs 3-Month Moving Average
-* Year-over-Year Sales Comparison, where applicable
-
-#### Interactivity
-
-* Date Slicer
-
-Finally, identify at least three meaningful business insights from the analysis.
-
-## Expected Output :
-
-<img width="601" height="333" alt="image" src="https://github.com/user-attachments/assets/14bd4141-2322-4477-a429-1b244d2ff83b" />
+<img width="1058" height="568" alt="image" src="https://github.com/user-attachments/assets/166cac62-5f37-4f95-855a-3f85fc4b05e1" />
 
 
 ## Result :
-Thus, the sales data was successfully analyzed using time-series techniques in Power BI. Monthly trends, sales changes, growth rates, moving averages, and year-over-year performance were calculated and visualized to create an interactive Time Series Sales Analysis Report.
+
+Thus, the healthcare patient tracking data was successfully analyzed using Power BI, and an interactive dashboard was developed to identify important patient patterns, cases requiring attention, and operational insights for healthcare management.
